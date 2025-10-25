@@ -2,6 +2,6 @@
   "buildCommand": "npm install --legacy-peer-deps && npm run build",
   "outputDirectory": ".output/public",
   "installCommand": "npm install --legacy-peer-deps",
-  "framework": "nextjs",
+  "framework": "other",
   "devCommand": "npm run dev"
 }
