@@ -1,7 +1,7 @@
 {
   "name": "blue-ocean-explorer",
   "version": "1.0.0",
-  "description": "XavierOS - Blue Ocean Explorer",
+  "description": "Blue Ocean Explorer - Advanced Analytics Platform",
   "type": "module",
   "engines": {
     "node": ">=18.0.0",

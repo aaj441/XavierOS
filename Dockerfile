@@ -1,21 +1,26 @@
-FROM python:3.11-slim
+FROM node:18-alpine
 
 WORKDIR /app
 
-# Install system dependencies
-RUN apt-get update && apt-get install -y \
-    gcc \
-    && rm -rf /var/lib/apt/lists/*
+# Copy package files
+COPY package*.json ./
+COPY pnpm-lock.yaml ./
 
-# Copy requirements and install Python dependencies
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Install pnpm and dependencies
+RUN npm install -g pnpm
+RUN pnpm install --frozen-lockfile
 
-# Copy application code
+# Copy source code
 COPY . .
 
+# Generate Prisma client
+RUN npx prisma generate
+
+# Build the application
+RUN pnpm build
+
 # Expose port
-EXPOSE 8000
+EXPOSE 3000
 
 # Start the application
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["pnpm", "start"]
