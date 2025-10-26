@@ -21,6 +21,9 @@ export { useTRPC, useTRPCClient };
 
 function getBaseUrl() {
   if (typeof window !== "undefined") return window.location.origin;
+  // Respect deployment-provided base URL for SSR/runtime
+  const envUrl = process.env.VITE_API_BASE_URL || process.env.BASE_URL;
+  if (envUrl) return envUrl;
   return `http://localhost:3000`;
 }
 

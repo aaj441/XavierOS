@@ -18,7 +18,9 @@ const getBaseUrl = () => {
 
 export default createApp({
   server: {
-    preset: "node-server", // change to 'netlify' or 'bun' or anyof the supported presets for nitro (nitro.unjs.io)
+    // Use Vercel preset when building on Vercel to enable serverless functions
+    // Fallback to node-server for platforms like Railway
+    preset: process.env.VERCEL ? "vercel" : "node-server",
     experimental: {
       asyncContext: true,
     },
