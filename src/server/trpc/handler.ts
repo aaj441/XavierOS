@@ -1,4 +1,10 @@
-import { defineEventHandler, toWebRequest } from "@tanstack/react-start/server";
+import {
+  defineEventHandler,
+  getRequestURL,
+  getMethod,
+  getRequestHeaders,
+  getRequestWebStream,
+} from "h3";
 import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
 import { appRouter } from "./root";
 import { validateRequiredEnv } from "../env";
@@ -12,10 +18,11 @@ try {
 }
 
 export default defineEventHandler((event) => {
-  const request = toWebRequest(event);
-  if (!request) {
-    return new Response("No request", { status: 400 });
-  }
+  const url = getRequestURL(event);
+  const method = getMethod(event);
+  const headers = getRequestHeaders(event);
+  const body = method === "GET" || method === "HEAD" ? undefined : getRequestWebStream(event);
+  const request = new Request(url, { method, headers: headers as any, body });
 
   return fetchRequestHandler({
     endpoint: "/trpc",

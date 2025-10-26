@@ -1,4 +1,10 @@
-import { defineEventHandler, toWebRequest } from "@tanstack/react-start/server";
+import {
+  defineEventHandler,
+  getRequestURL,
+  getMethod,
+  getRequestHeaders,
+  readRawBody,
+} from "h3";
 
 interface LogEntry {
   level: string;
@@ -15,13 +21,14 @@ interface ClientLogRequest {
 }
 
 export default defineEventHandler(async (event) => {
-  const request = toWebRequest(event);
-  if (!request || request.method !== "POST") {
+  const method = getMethod(event);
+  if (method !== "POST") {
     return new Response("Method not allowed", { status: 405 });
   }
 
   try {
-    const body = (await request.json()) as ClientLogRequest;
+    const raw = await readRawBody(event);
+    const body = JSON.parse(raw?.toString() ?? "{}") as ClientLogRequest;
 
     if (!body.logs || !Array.isArray(body.logs)) {
       return new Response("Invalid request body", { status: 400 });

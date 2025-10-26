@@ -16,11 +16,12 @@
     "moduleResolution": "Bundler",
     "skipLibCheck": true,
     "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "types": ["node"],
     "allowJs": true,
     "forceConsistentCasingInFileNames": true,
     "baseUrl": ".",
     "paths": {
-      "~/*": ["./src/*"]
+      "~/*": ["./src/*", "./*"]
     },
     "noEmit": true
   }
